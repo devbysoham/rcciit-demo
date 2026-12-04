@@ -10,3 +10,15 @@ vite.config.*.timestamp-*
 logs/
 *.log
 .tmp-*
+
+# Local database files (SQLite development)
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm
+
+# Editor/tooling local config
+.claude/
+
+# ...but the documented template must be committed
+!.env.example

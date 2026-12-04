@@ -1,0 +1,587 @@
+// Learnly 2.0 schema.
+//
+// PORTABILITY NOTE: this schema deliberately avoids Prisma enums, scalar lists
+// and the Json type so the exact same models run on SQLite (local development)
+// and PostgreSQL (production). To move to PostgreSQL, change `provider` below
+// to "postgresql", point DATABASE_URL at the server, and run a fresh
+// `prisma migrate dev`. No model changes are required.
+//
+// Fields that would be enums are plain String columns constrained in
+// server/src/domain/constants.ts and validated by Zod at the API boundary.
+// Fields that would be Json are String columns holding JSON text, read and
+// written through the helpers in server/src/lib/jsonColumn.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------- identity --
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  displayName  String
+  handle       String   @unique
+  role         String   @default("student") // student | mentor | admin
+  avatarColor  String   @default("#7c5cff")
+  headline     String?
+  bio          String?
+  githubUrl    String?
+  websiteUrl   String?
+  theme        String   @default("dark") // dark | light | system
+  weeklyHours  Int      @default(8)
+  onboardedAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions         Session[]
+  enrollments      Enrollment[]
+  lessonProgress   LessonProgress[]
+  conversations    AiConversation[]
+  quizAttempts     QuizAttempt[]
+  skillAssessments SkillAssessment[]
+  learningGoals    LearningGoal[]
+  projects         Project[]
+  discussions      Discussion[]
+  comments         Comment[]
+  notifications    Notification[]
+  bookmarks        PromptBookmark[]
+  activities       ActivityEvent[]
+  studyMissions    StudyMission[]
+  auditLogs        AuditLog[]
+
+  @@index([role])
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  userId     String
+  tokenHash  String   @unique
+  userAgent  String?
+  ipHash     String?
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ---------------------------------------------------------------- learning --
+
+model Course {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  subtitle    String?
+  description String
+  track       String // frontend | backend | ai-ml | systems | security | math
+  difficulty  String // beginner | intermediate | advanced | research
+  accentColor String   @default("#7c5cff")
+  estimatedHours Int   @default(10)
+  isDemoData  Boolean  @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  lessons     Lesson[]
+  enrollments Enrollment[]
+  assessments Assessment[]
+  skills      CourseSkill[]
+
+  @@index([track])
+  @@index([difficulty])
+}
+
+model Lesson {
+  id        String   @id @default(cuid())
+  courseId  String
+  slug      String
+  title     String
+  summary   String?
+  content   String? // markdown
+  kind      String   @default("reading") // reading | video | lab | assessment
+  position  Int
+  minutes   Int      @default(15)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  course   Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  progress LessonProgress[]
+
+  @@unique([courseId, slug])
+  @@index([courseId, position])
+}
+
+model Enrollment {
+  id          String    @id @default(cuid())
+  userId      String
+  courseId    String
+  status      String    @default("active") // active | paused | completed | dropped
+  enrolledAt  DateTime  @default(now())
+  completedAt DateTime?
+  lastViewedAt DateTime?
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([userId, status])
+}
+
+model LessonProgress {
+  id          String    @id @default(cuid())
+  userId      String
+  lessonId    String
+  status      String    @default("in_progress") // in_progress | completed
+  secondsSpent Int      @default(0)
+  completedAt DateTime?
+  updatedAt   DateTime  @updatedAt
+  createdAt   DateTime  @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId, completedAt])
+}
+
+// ---------------------------------------------------------- ai tech mentor --
+
+model AiConversation {
+  id         String   @id @default(cuid())
+  userId     String
+  title      String   @default("New conversation")
+  mode       String   @default("concept") // concept | build | debug | interview | research | quiz
+  subject    String   @default("computer-science")
+  difficulty String   @default("intermediate")
+  provider   String? // anthropic | openai | openai-compatible | demo
+  model      String?
+  isDemo     Boolean  @default(false)
+  archivedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AiMessage[]
+
+  @@index([userId, updatedAt])
+}
+
+model AiMessage {
+  id             String   @id @default(cuid())
+  conversationId String
+  role           String // user | assistant | system
+  content        String
+  isDemo         Boolean  @default(false)
+  provider       String?
+  model          String?
+  promptTokens   Int?
+  outputTokens   Int?
+  latencyMs      Int?
+  stopReason     String?
+  errorMessage   String?
+  rating         String? // up | down
+  createdAt      DateTime @default(now())
+
+  conversation AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+model MentorPrompt {
+  id         String   @id @default(cuid())
+  subject    String
+  difficulty String // beginner | intermediate | advanced | research
+  question   String
+  rationale  String?
+  position   Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  bookmarks PromptBookmark[]
+
+  @@index([subject, difficulty])
+}
+
+model PromptBookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  promptId  String
+  createdAt DateTime @default(now())
+
+  user   User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prompt MentorPrompt @relation(fields: [promptId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, promptId])
+}
+
+// -------------------------------------------------------- challenge arena --
+
+model Assessment {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  title         String
+  description   String
+  kind          String // quiz | programming | debugging | short_answer
+  difficulty    String
+  topic         String
+  courseId      String?
+  timeLimitSec  Int? // null = untimed
+  passingScore  Int      @default(70)
+  maxAttempts   Int      @default(0) // 0 = unlimited
+  isDemoData    Boolean  @default(false)
+  publishedAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  course    Course?       @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  questions Question[]
+  attempts  QuizAttempt[]
+  skills    AssessmentSkill[]
+
+  @@index([topic, difficulty])
+}
+
+model Question {
+  id           String   @id @default(cuid())
+  assessmentId String
+  kind         String // single_choice | multi_choice | short_answer | code
+  prompt       String
+  starterCode  String?
+  language     String?
+  optionsJson  String   @default("[]") // [{id,label}]
+  answerJson   String   @default("{}") // server-only: correct answer / test cases
+  explanation  String?
+  points       Int      @default(10)
+  position     Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  assessment Assessment   @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  answers    QuizAnswer[]
+
+  @@index([assessmentId, position])
+}
+
+model QuizAttempt {
+  id             String    @id @default(cuid())
+  userId         String
+  assessmentId   String
+  status         String    @default("in_progress") // in_progress | submitted | expired
+  score          Int?
+  maxScore       Int       @default(0)
+  passed         Boolean?
+  startedAt      DateTime  @default(now())
+  submittedAt    DateTime?
+  expiresAt      DateTime?
+  durationSec    Int?
+  idempotencyKey String?   @unique
+
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assessment Assessment   @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  answers    QuizAnswer[]
+
+  @@index([userId, submittedAt])
+  @@index([assessmentId, score])
+}
+
+model QuizAnswer {
+  id           String   @id @default(cuid())
+  attemptId    String
+  questionId   String
+  responseJson String   @default("{}")
+  isCorrect    Boolean?
+  pointsAwarded Int     @default(0)
+  feedback     String?
+  createdAt    DateTime @default(now())
+
+  attempt  QuizAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+}
+
+// ------------------------------------------------------------ skill genome --
+
+model Skill {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  category    String // programming | algorithms | frontend | backend | database | ai-ml | mathematics | security | systems | cloud-devops
+  description String?
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  assessments SkillAssessment[]
+  courses     CourseSkill[]
+  assessmentLinks AssessmentSkill[]
+
+  @@index([category])
+}
+
+model SkillAssessment {
+  id          String   @id @default(cuid())
+  userId      String
+  skillId     String
+  proficiency Int // 0-100
+  confidence  String   @default("estimated") // assessed | estimated | self_reported
+  source      String // quiz_attempt | project | lesson | onboarding
+  sourceId    String?
+  evidence    String?
+  recordedAt  DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@index([userId, skillId, recordedAt])
+}
+
+model CourseSkill {
+  courseId String
+  skillId  String
+  weight   Int    @default(1)
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  skill  Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, skillId])
+}
+
+model AssessmentSkill {
+  assessmentId String
+  skillId      String
+  weight       Int    @default(1)
+
+  assessment Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  skill      Skill      @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([assessmentId, skillId])
+}
+
+// --------------------------------------------------------------- roadmaps --
+
+model LearningGoal {
+  id            String   @id @default(cuid())
+  userId        String
+  title         String
+  careerTrack   String
+  targetStack   String   @default("") // comma-separated slugs
+  weeklyHours   Int      @default(8)
+  preference    String   @default("balanced") // theory | balanced | hands_on
+  targetDate    DateTime?
+  status        String   @default("active") // active | achieved | archived
+  generatedBy   String   @default("user") // user | ai
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  milestones RoadmapMilestone[]
+
+  @@index([userId, status])
+}
+
+model RoadmapMilestone {
+  id          String    @id @default(cuid())
+  goalId      String
+  title       String
+  description String?
+  stage       Int       @default(1)
+  position    Int       @default(0)
+  status      String    @default("pending") // pending | in_progress | done
+  courseId    String?
+  assessmentId String?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  goal LearningGoal @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@index([goalId, stage, position])
+}
+
+// ------------------------------------------------------------ project lab --
+
+model Project {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String
+  slug        String
+  summary     String?
+  description String?
+  stack       String   @default("") // comma-separated
+  status      String   @default("planning") // planning | building | shipped | archived
+  repoUrl     String?
+  liveUrl     String?
+  visibility  String   @default("private") // private | network | public
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  milestones ProjectMilestone[]
+  notes      ProjectNote[]
+
+  @@unique([userId, slug])
+  @@index([userId, status])
+}
+
+model ProjectMilestone {
+  id          String    @id @default(cuid())
+  projectId   String
+  title       String
+  description String?
+  status      String    @default("pending") // pending | in_progress | done
+  position    Int       @default(0)
+  dueAt       DateTime?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, position])
+}
+
+model ProjectNote {
+  id        String   @id @default(cuid())
+  projectId String
+  kind      String   @default("note") // note | challenge | solution | ai_review
+  title     String?
+  body      String
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+}
+
+// ------------------------------------------------------ developer network --
+
+model Discussion {
+  id         String   @id @default(cuid())
+  authorId   String
+  title      String
+  body       String
+  category   String // help | showcase | career | theory | tooling
+  tags       String   @default("")
+  status     String   @default("open") // open | answered | locked | hidden
+  viewCount  Int      @default(0)
+  score      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  author    User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments  Comment[]
+  reactions Reaction[]
+
+  @@index([category, createdAt])
+  @@index([authorId])
+}
+
+model Comment {
+  id            String   @id @default(cuid())
+  discussionId  String
+  authorId      String
+  parentId      String?
+  body          String
+  isAccepted    Boolean  @default(false)
+  status        String   @default("visible") // visible | hidden | removed
+  score         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  discussion Discussion @relation(fields: [discussionId], references: [id], onDelete: Cascade)
+  author     User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent     Comment?   @relation("CommentThread", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  replies    Comment[]  @relation("CommentThread")
+  reactions  Reaction[]
+
+  @@index([discussionId, createdAt])
+}
+
+model Reaction {
+  id           String   @id @default(cuid())
+  userId       String
+  kind         String // up | down | insightful
+  discussionId String?
+  commentId    String?
+  createdAt    DateTime @default(now())
+
+  discussion Discussion? @relation(fields: [discussionId], references: [id], onDelete: Cascade)
+  comment    Comment?    @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, discussionId, commentId])
+}
+
+// ------------------------------------------------- activity, notifications --
+
+model ActivityEvent {
+  id         String   @id @default(cuid())
+  userId     String
+  kind       String // lesson_completed | attempt_submitted | project_updated | conversation_started | enrolled | study_session
+  title      String
+  detail     String?
+  targetType String?
+  targetId   String?
+  minutes    Int      @default(0)
+  occurredAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, occurredAt])
+}
+
+model StudyMission {
+  id           String    @id @default(cuid())
+  userId       String
+  title        String
+  kind         String    @default("study") // study | practice | project | review
+  scheduledFor DateTime
+  durationMin  Int       @default(45)
+  notes        String?
+  courseId     String?
+  status       String    @default("scheduled") // scheduled | completed | skipped
+  completedAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, scheduledFor])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  kind      String
+  title     String
+  body      String?
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  targetType String?
+  targetId   String?
+  metadata   String   @default("{}")
+  ipHash     String?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([action, createdAt])
+}

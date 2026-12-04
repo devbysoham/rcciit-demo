@@ -1,28 +1,55 @@
-# e-learning-dashboard
+# learnly
 
-React + Vite + Tailwind CSS project.
+Learnly 2.0 — an AI-assisted technical learning platform. React 19 + Vite 8 + Tailwind v4
+client, Express 5 + Prisma + Zod API, SQLite in development and PostgreSQL in production.
+
+See [README.md](README.md) for setup, environment variables and database workflows.
 
 ## Project Structure
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React and Tailwind CSS v4 plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
-
-## Dependencies
-
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
-- Formatting: oxfmt
+- `src/main.tsx` — React entrypoint; imports `src/index.css` and mounts `src/App.tsx`
+- `src/App.tsx` — providers (TanStack Query, Router, Auth) and the route table
+- `src/pages/` — one module per nav destination; `_ui.tsx` holds shared primitives
+  (`Card`, `PageHeader`, `EmptyState`, `ErrorState`, `Pill`, `ProgressBar`, `DemoBadge`)
+- `src/components/` — `Shell` (nav, search, notifications), `CommandPalette`, `Icons`,
+  `MarkdownView`, `Visualizations`, `OnboardingModal`
+- `src/context/AuthContext.tsx` — session state and theme
+- `src/lib/api.ts` — `apiFetch` wrapper and `streamSsePost` SSE reader
+- `src/index.css` — Tailwind import, CSS custom properties for both themes, markdown styles
+- `server/src/` — `app.ts`, `index.ts`, and `routes/ services/ middleware/ lib/ config/ domain/`
+- `prisma/` — `schema.prisma`, `migrations/`, `seed.ts`, `seed-data/content.json`
+- `vite.config.ts` — React + Tailwind plugins, `@` alias for `src`, `/api` proxy to :4000
 
 ## Styling
 
-This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
+**Tailwind CSS v4** via `@tailwindcss/vite`. No Tailwind config file and no PostCSS config.
 
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
+Colour comes from CSS custom properties defined in `src/index.css` under `:root,
+[data-theme="dark"]` and `[data-theme="light"]` — `--bg-canvas`, `--bg-surface`,
+`--bg-elevated`, `--border-subtle`, `--text-primary`, `--text-secondary`, `--text-muted`,
+`--accent-violet`, `--accent-cyan`, `--accent-emerald`, `--accent-amber`, `--accent-rose`.
+Use them via `style={{ color: 'var(--accent-cyan)' }}` rather than hard-coding hex values,
+so both themes keep working. The helper classes `surface-card`, `glass-panel`,
+`os-grid-bg` and `prose-learnly` cover the recurring surfaces.
 
-Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+Tailwind emits utilities in `@layer utilities`, and CSS outside any layer beats every
+layer. Put global element styles inside `@layer base { ... }`. Preflight already handles
+`box-sizing`, margin resets and `font: inherit` on form controls — do not repeat those.
+
+## Rules that the code depends on
+
+- **Never fabricate numbers.** Every figure the UI shows must come from a row the user
+  produced. New accounts get empty states and onboarding, not sample progress. Seeded
+  catalogue rows carry `isDemoData: true` and render a `DemoBadge`.
+- **Grade on the server.** Answer keys and explanations must not reach the client before
+  submission. Submissions carry an `idempotencyKey`.
+- **Never execute learner code in the API process.** Route it through
+  `server/src/services/codeRunner.ts`.
+- **Skill proficiency is a measurement, not a counter.** Only assessments and graded work
+  write readings; lessons record time only. Keep assessed, estimated and self-reported
+  readings distinct.
+- **Demo AI output is labelled.** Persist it with `isDemo: true` and never present it as a
+  live model answer.
+- **Keep the schema provider-portable** — no Prisma enums, no scalar lists, no `Json`
+  columns. Enum-like values live in `server/src/domain/constants.ts`.
+- **Authorization is server-side.** Do not rely on a role the client sends.

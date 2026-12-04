@@ -1,0 +1,1305 @@
+{
+  "skills": [
+    {
+      "slug": "ai-ml",
+      "name": "AI & Machine Learning",
+      "category": "ai-ml",
+      "description": "Optimization, backpropagation, transformers, retrieval, and agentic tool use.",
+      "position": 5
+    },
+    {
+      "slug": "algorithms",
+      "name": "Algorithms & Data Structures",
+      "category": "algorithms",
+      "description": "Asymptotic complexity, graphs, trees, dynamic programming, and greedy proofs.",
+      "position": 1
+    },
+    {
+      "slug": "backend",
+      "name": "Backend Development",
+      "category": "backend",
+      "description": "HTTP APIs, concurrency, authentication, queues, and service boundaries.",
+      "position": 3
+    },
+    {
+      "slug": "cloud-devops",
+      "name": "Cloud & DevOps",
+      "category": "cloud-devops",
+      "description": "Containers, observability, horizontal scaling, CI/CD, and fault tolerance.",
+      "position": 9
+    },
+    {
+      "slug": "database",
+      "name": "Database Engineering",
+      "category": "database",
+      "description": "B-Tree indexing, MVCC, query optimization, normalization, and transactions.",
+      "position": 4
+    },
+    {
+      "slug": "frontend",
+      "name": "Frontend Development",
+      "category": "frontend",
+      "description": "DOM reconciliation, state machines, rendering pipelines, and accessibility.",
+      "position": 2
+    },
+    {
+      "slug": "mathematics",
+      "name": "Mathematics",
+      "category": "mathematics",
+      "description": "Linear algebra, multivariable calculus, probability, and spectral methods.",
+      "position": 6
+    },
+    {
+      "slug": "programming",
+      "name": "Programming",
+      "category": "programming",
+      "description": "Language semantics, type systems, clean abstractions, and debugging.",
+      "position": 0
+    },
+    {
+      "slug": "security",
+      "name": "Cybersecurity",
+      "category": "security",
+      "description": "TLS, cryptography primitives, threat modeling, and injection prevention.",
+      "position": 7
+    },
+    {
+      "slug": "systems",
+      "name": "Systems Engineering",
+      "category": "systems",
+      "description": "Operating systems, virtual memory, CPU execution, and concurrency primitives.",
+      "position": 8
+    }
+  ],
+  "prompts": [
+    {
+      "subject": "computer-science",
+      "difficulty": "intermediate",
+      "question": "How does an operating system manage processes?",
+      "rationale": null,
+      "position": 0
+    },
+    {
+      "subject": "computer-science",
+      "difficulty": "intermediate",
+      "question": "What happens internally when a program executes?",
+      "rationale": null,
+      "position": 1
+    },
+    {
+      "subject": "computer-science",
+      "difficulty": "advanced",
+      "question": "How does virtual memory work?",
+      "rationale": null,
+      "position": 2
+    },
+    {
+      "subject": "computer-science",
+      "difficulty": "advanced",
+      "question": "Explain deadlocks and their prevention.",
+      "rationale": null,
+      "position": 3
+    },
+    {
+      "subject": "computer-science",
+      "difficulty": "beginner",
+      "question": "How does a CPU execute instructions?",
+      "rationale": null,
+      "position": 4
+    },
+    {
+      "subject": "web-development",
+      "difficulty": "advanced",
+      "question": "How does React reconciliation work?",
+      "rationale": null,
+      "position": 5
+    },
+    {
+      "subject": "web-development",
+      "difficulty": "beginner",
+      "question": "What is the virtual DOM?",
+      "rationale": null,
+      "position": 6
+    },
+    {
+      "subject": "web-development",
+      "difficulty": "intermediate",
+      "question": "How does the JavaScript event loop work?",
+      "rationale": null,
+      "position": 7
+    },
+    {
+      "subject": "web-development",
+      "difficulty": "intermediate",
+      "question": "Explain REST versus GraphQL.",
+      "rationale": null,
+      "position": 8
+    },
+    {
+      "subject": "web-development",
+      "difficulty": "intermediate",
+      "question": "How does HTTP authentication work?",
+      "rationale": null,
+      "position": 9
+    },
+    {
+      "subject": "web-development",
+      "difficulty": "advanced",
+      "question": "How do WebSockets differ from HTTP?",
+      "rationale": null,
+      "position": 10
+    },
+    {
+      "subject": "machine-learning",
+      "difficulty": "advanced",
+      "question": "How does backpropagation work mathematically?",
+      "rationale": null,
+      "position": 11
+    },
+    {
+      "subject": "machine-learning",
+      "difficulty": "beginner",
+      "question": "What is gradient descent?",
+      "rationale": null,
+      "position": 12
+    },
+    {
+      "subject": "deep-learning",
+      "difficulty": "advanced",
+      "question": "How do transformers process sequences?",
+      "rationale": null,
+      "position": 13
+    },
+    {
+      "subject": "artificial-intelligence",
+      "difficulty": "intermediate",
+      "question": "What is the difference between RAG and fine-tuning?",
+      "rationale": null,
+      "position": 14
+    },
+    {
+      "subject": "artificial-intelligence",
+      "difficulty": "intermediate",
+      "question": "How do vector databases work?",
+      "rationale": null,
+      "position": 15
+    },
+    {
+      "subject": "artificial-intelligence",
+      "difficulty": "advanced",
+      "question": "How do AI agents use tools?",
+      "rationale": null,
+      "position": 16
+    },
+    {
+      "subject": "mathematics",
+      "difficulty": "intermediate",
+      "question": "Explain eigenvalues and eigenvectors.",
+      "rationale": null,
+      "position": 17
+    },
+    {
+      "subject": "mathematics",
+      "difficulty": "advanced",
+      "question": "What is the intuition behind Fourier transforms?",
+      "rationale": null,
+      "position": 18
+    },
+    {
+      "subject": "mathematics",
+      "difficulty": "intermediate",
+      "question": "How does gradient optimization work?",
+      "rationale": null,
+      "position": 19
+    },
+    {
+      "subject": "mathematics",
+      "difficulty": "beginner",
+      "question": "Explain probability distributions.",
+      "rationale": null,
+      "position": 20
+    },
+    {
+      "subject": "mathematics",
+      "difficulty": "research",
+      "question": "What are partial differential equations?",
+      "rationale": null,
+      "position": 21
+    },
+    {
+      "subject": "quantum-computing",
+      "difficulty": "research",
+      "question": "What is the mathematical structure of a qubit?",
+      "rationale": null,
+      "position": 22
+    },
+    {
+      "subject": "quantum-computing",
+      "difficulty": "intermediate",
+      "question": "Explain quantum superposition.",
+      "rationale": null,
+      "position": 23
+    },
+    {
+      "subject": "quantum-computing",
+      "difficulty": "intermediate",
+      "question": "What is quantum entanglement?",
+      "rationale": null,
+      "position": 24
+    },
+    {
+      "subject": "quantum-computing",
+      "difficulty": "advanced",
+      "question": "What is the Bloch sphere?",
+      "rationale": null,
+      "position": 25
+    },
+    {
+      "subject": "physics",
+      "difficulty": "research",
+      "question": "Explain the Schrodinger equation.",
+      "rationale": null,
+      "position": 26
+    },
+    {
+      "subject": "quantum-computing",
+      "difficulty": "research",
+      "question": "What is quantum decoherence?",
+      "rationale": null,
+      "position": 27
+    },
+    {
+      "subject": "quantum-computing",
+      "difficulty": "research",
+      "question": "How does quantum error correction work?",
+      "rationale": null,
+      "position": 28
+    },
+    {
+      "subject": "cybersecurity",
+      "difficulty": "advanced",
+      "question": "How does TLS establish secure communication?",
+      "rationale": null,
+      "position": 29
+    },
+    {
+      "subject": "cybersecurity",
+      "difficulty": "beginner",
+      "question": "What is SQL injection?",
+      "rationale": null,
+      "position": 30
+    },
+    {
+      "subject": "cybersecurity",
+      "difficulty": "intermediate",
+      "question": "How does public-key cryptography work?",
+      "rationale": null,
+      "position": 31
+    },
+    {
+      "subject": "cybersecurity",
+      "difficulty": "beginner",
+      "question": "Explain authentication versus authorization.",
+      "rationale": null,
+      "position": 32
+    },
+    {
+      "subject": "cybersecurity",
+      "difficulty": "intermediate",
+      "question": "How do penetration testers identify vulnerabilities?",
+      "rationale": null,
+      "position": 33
+    },
+    {
+      "subject": "databases",
+      "difficulty": "intermediate",
+      "question": "How does a database index work?",
+      "rationale": null,
+      "position": 34
+    },
+    {
+      "subject": "databases",
+      "difficulty": "beginner",
+      "question": "What is database normalization?",
+      "rationale": null,
+      "position": 35
+    },
+    {
+      "subject": "system-design",
+      "difficulty": "research",
+      "question": "How do distributed systems maintain consistency?",
+      "rationale": null,
+      "position": 36
+    },
+    {
+      "subject": "system-design",
+      "difficulty": "beginner",
+      "question": "Explain horizontal versus vertical scaling.",
+      "rationale": null,
+      "position": 37
+    },
+    {
+      "subject": "backend-engineering",
+      "difficulty": "intermediate",
+      "question": "How do message queues work?",
+      "rationale": null,
+      "position": 38
+    },
+    {
+      "subject": "system-design",
+      "difficulty": "advanced",
+      "question": "How would you design a scalable authentication service?",
+      "rationale": null,
+      "position": 39
+    }
+  ],
+  "courses": [
+    {
+      "slug": "applied-machine-learning",
+      "title": "Applied Machine Learning",
+      "subtitle": "From gradient descent to transformers",
+      "description": "The mathematics that actually matters in practice: optimisation, backpropagation, attention and evaluation.",
+      "track": "ai-ml",
+      "difficulty": "advanced",
+      "accentColor": "#f472b6",
+      "estimatedHours": 20,
+      "skills": [
+        "ai-ml",
+        "mathematics"
+      ],
+      "lessons": [
+        {
+          "slug": "gradient-descent",
+          "title": "Gradient descent from first principles",
+          "summary": null,
+          "content": null,
+          "kind": "reading",
+          "minutes": 30,
+          "position": 0
+        },
+        {
+          "slug": "backpropagation",
+          "title": "Backpropagation, derived",
+          "summary": null,
+          "content": null,
+          "kind": "reading",
+          "minutes": 35,
+          "position": 1
+        },
+        {
+          "slug": "attention",
+          "title": "Attention and the transformer block",
+          "summary": null,
+          "content": null,
+          "kind": "reading",
+          "minutes": 40,
+          "position": 2
+        },
+        {
+          "slug": "evaluation",
+          "title": "Evaluating a model honestly",
+          "summary": null,
+          "content": null,
+          "kind": "lab",
+          "minutes": 35,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "slug": "applied-ml-transformers",
+      "title": "Applied Machine Learning & Transformers",
+      "subtitle": "Gradient optimization, backpropagation, attention, RAG, and tool-using agents",
+      "description": "Bridge the mathematical foundations of neural optimization with modern LLM architectures, vector retrieval, and agent loops.",
+      "track": "ai-ml",
+      "difficulty": "advanced",
+      "accentColor": "#a855f7",
+      "estimatedHours": 18,
+      "skills": [
+        "algorithms",
+        "ai-ml",
+        "mathematics"
+      ],
+      "lessons": [
+        {
+          "slug": "gradient-descent-backprop",
+          "title": "Vectorized Backpropagation & Chain Rule",
+          "summary": "Reverse-mode automatic differentiation through computational graphs.",
+          "content": "# Backpropagation Mathematically\n\nGiven loss $L$, reverse-mode autodiff propagates upstream gradients $\\delta = \\frac{\\partial L}{\\partial z}$ in a single backward pass, avoiding redundant Jacobian recomputations.",
+          "kind": "reading",
+          "minutes": 30,
+          "position": 1
+        },
+        {
+          "slug": "self-attention-transformers",
+          "title": "Scaled Dot-Product Attention & Transformers",
+          "summary": "Query-Key-Value projections, positional encodings, and causal masking.",
+          "content": "# Transformers & Attention\n\n$$\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$\n\nDividing by $\\sqrt{d_k}$ keeps dot-product variance stable so softmax gradients do not saturate.",
+          "kind": "reading",
+          "minutes": 35,
+          "position": 2
+        },
+        {
+          "slug": "rag-vs-finetuning",
+          "title": "Vector Databases, RAG vs Fine-Tuning",
+          "summary": "HNSW approximate nearest neighbors, chunking, and when weights vs context matter.",
+          "content": "# RAG vs Fine-Tuning\n\nUse **RAG** for dynamic, verifiable factual grounding; use **fine-tuning** for style, schema adherence, or domain reasoning patterns.",
+          "kind": "lab",
+          "minutes": 30,
+          "position": 3
+        },
+        {
+          "slug": "tool-calling-agents",
+          "title": "AI Agents, Tool Schemas & Verification Loops",
+          "summary": "Structured function calling, state grounding, and avoiding hallucinated execution.",
+          "content": "# How AI Agents Use Tools\n\nModern models emit structured tool-call JSON constrained by schemas; the host runtime executes the tool safely and feeds deterministic observations back into context.",
+          "kind": "reading",
+          "minutes": 25,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "slug": "cybersecurity-applied-crypto",
+      "title": "Cybersecurity & Applied Cryptography",
+      "subtitle": "TLS 1.3 handshakes, asymmetric keys, threat modeling, and SQLi defense",
+      "description": "Learn how secure channels are established and how engineers eliminate injection, broken access control, and auth flaws.",
+      "track": "security",
+      "difficulty": "intermediate",
+      "accentColor": "#f43f5e",
+      "estimatedHours": 11,
+      "skills": [
+        "backend",
+        "security"
+      ],
+      "lessons": [
+        {
+          "slug": "tls-handshake-pki",
+          "title": "TLS 1.3 Handshake & Certificate Chains",
+          "summary": "ECDHE forward secrecy, AEAD ciphers, and root CA verification.",
+          "content": "# How TLS 1.3 Works\n\nTLS 1.3 completes key agreement in 1-RTT using ephemeral Elliptic-Curve Diffie-Hellman (ECDHE) for forward secrecy and authenticates the server via X.509 signatures.",
+          "kind": "reading",
+          "minutes": 25,
+          "position": 1
+        },
+        {
+          "slug": "sqli-parameterization",
+          "title": "SQL Injection & Parameterized Execution",
+          "summary": "Separating query ASTs from untrusted data bindings.",
+          "content": "# Preventing SQL Injection\n\nString interpolation merges code and data planes. Prepared statements and ORMs like Prisma bind parameters separately so inputs can never alter query syntax.",
+          "kind": "lab",
+          "minutes": 20,
+          "position": 2
+        },
+        {
+          "slug": "authn-vs-authz",
+          "title": "Authentication vs Authorization & RBAC",
+          "summary": "Proving identity vs enforcing server-side object-level permissions.",
+          "content": "# AuthN vs AuthZ\n\nNever trust client-side role flags. Enforce ownership and RBAC checks on every server endpoint before mutating or returning records.",
+          "kind": "reading",
+          "minutes": 20,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "slug": "distributed-backend-postgres",
+      "title": "Distributed Backend & Database Engineering",
+      "subtitle": "B-Tree indexes, transactions, consistency models, and resilient APIs",
+      "description": "Design high-throughput backends with PostgreSQL internals, connection pooling, idempotent queues, and horizontal scaling patterns.",
+      "track": "backend",
+      "difficulty": "intermediate",
+      "accentColor": "#22d3ee",
+      "estimatedHours": 16,
+      "skills": [
+        "backend",
+        "database",
+        "cloud-devops"
+      ],
+      "lessons": [
+        {
+          "slug": "btree-indexes-mvcc",
+          "title": "B-Tree Indexes, Covering Queries & MVCC",
+          "summary": "How databases locate rows in O(log N) I/Os without blocking concurrent readers.",
+          "content": "# B-Tree Indexes & MVCC\n\nA B+Tree stores sorted keys in internal pages and row pointers (TIDs) in leaf pages.\n\n- **Composite Index Rule**: Leftmost prefix matters. An index on `(user_id, created_at)` accelerates `WHERE user_id = ? ORDER BY created_at DESC`.\n- **MVCC**: Readers never block writers because each transaction sees a consistent tuple visibility snapshot (`xmin` / `xmax`).",
+          "kind": "reading",
+          "minutes": 25,
+          "position": 1
+        },
+        {
+          "slug": "normalization-anomalies",
+          "title": "Normalization, 3NF & Practical Denormalization",
+          "summary": "Eliminating update anomalies while knowing when to materialize read views.",
+          "content": "# Normalization & Tradeoffs\n\n1NF -> atomic values; 2NF -> no partial dependencies on composite keys; 3NF -> no transitive dependencies.\nDenormalize deliberately using triggers or read-models only after measuring join bottlenecks.",
+          "kind": "reading",
+          "minutes": 20,
+          "position": 2
+        },
+        {
+          "slug": "idempotency-message-queues",
+          "title": "Idempotent APIs & Message Queue Semantics",
+          "summary": "At-least-once delivery, outbox pattern, and deduplication keys.",
+          "content": "# Idempotency & Message Queues\n\nDistributed networks drop ACKs, forcing **at-least-once** delivery. Combine the transactional outbox pattern with unique idempotency keys to achieve effectively-once state transitions.",
+          "kind": "lab",
+          "minutes": 30,
+          "position": 3
+        },
+        {
+          "slug": "consistency-cap-raft",
+          "title": "Consistency Models & Consensus Basics",
+          "summary": "Linearizability vs eventual consistency, quorum reads/writes, and Raft leader election.",
+          "content": "# Consistency & Consensus\n\nWhen $R + W > N$ in quorum replication, read quorums overlap write quorums. Raft ensures safety via term numbers and log matching invariants.",
+          "kind": "reading",
+          "minutes": 30,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "slug": "math-linear-spectral",
+      "title": "Mathematics for Computing & Quantum Systems",
+      "subtitle": "Eigenvalues, Fourier transforms, probability, and qubit linear algebra",
+      "description": "Develop geometric intuition for spectral decomposition, continuous/discrete transforms, and Hilbert space representations.",
+      "track": "math",
+      "difficulty": "advanced",
+      "accentColor": "#10b981",
+      "estimatedHours": 15,
+      "skills": [
+        "ai-ml",
+        "mathematics"
+      ],
+      "lessons": [
+        {
+          "slug": "eigenvalues-svd",
+          "title": "Eigenvalues, Eigenvectors & PCA Intuition",
+          "summary": "Invariant directions of linear operators and spectral decomposition.",
+          "content": "# Eigenvalues & Eigenvectors\n\nAn eigenvector $v \\neq 0$ satisfies $Av = \\lambda v$: the linear transformation $A$ only scales $v$ without rotating it.",
+          "kind": "reading",
+          "minutes": 25,
+          "position": 1
+        },
+        {
+          "slug": "fourier-transforms",
+          "title": "Fourier Transforms & Frequency Domain",
+          "summary": "Decomposing signals into orthogonal complex sinusoids.",
+          "content": "# Fourier Intuition\n\nAny well-behaved signal is a weighted superposition of rotating phasors $e^{-i 2\\pi f t}$, turning convolution in time into pointwise multiplication in frequency.",
+          "kind": "reading",
+          "minutes": 25,
+          "position": 2
+        },
+        {
+          "slug": "qubit-bloch-sphere",
+          "title": "Qubits, Superposition & The Bloch Sphere",
+          "summary": "Two-level complex Hilbert spaces, unitary gates, and measurement collapse.",
+          "content": "# Mathematical Structure of a Qubit\n\nA pure qubit state is a unit vector $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle \\in \\mathbb{C}^2$ with $|\\alpha|^2 + |\\beta|^2 = 1$, visualized up to global phase on the Bloch sphere.",
+          "kind": "reading",
+          "minutes": 30,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "slug": "modern-react-architecture",
+      "title": "Modern React Architecture",
+      "subtitle": "Reconciliation, state and rendering strategy",
+      "description": "Build React applications that stay fast as they grow: the reconciler, render boundaries, data loading and state ownership.",
+      "track": "frontend",
+      "difficulty": "advanced",
+      "accentColor": "#22d3ee",
+      "estimatedHours": 12,
+      "skills": [
+        "programming",
+        "frontend"
+      ],
+      "lessons": [
+        {
+          "slug": "reconciliation",
+          "title": "How reconciliation decides what re-renders",
+          "summary": null,
+          "content": null,
+          "kind": "reading",
+          "minutes": 25,
+          "position": 0
+        },
+        {
+          "slug": "state-ownership",
+          "title": "Where state should live",
+          "summary": null,
+          "content": null,
+          "kind": "reading",
+          "minutes": 20,
+          "position": 1
+        },
+        {
+          "slug": "suspense-and-data",
+          "title": "Suspense and data loading",
+          "summary": null,
+          "content": null,
+          "kind": "lab",
+          "minutes": 40,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "slug": "react-runtime-web-systems",
+      "title": "Modern Web Architecture & Runtime Internals",
+      "subtitle": "React Fiber reconciliation, event loop scheduling, and transport security",
+      "description": "Master browser internals: the JS call stack & microtask queue, Fiber reconciliation, WebSockets vs HTTP/2, and stateless vs session auth.",
+      "track": "frontend",
+      "difficulty": "beginner",
+      "accentColor": "#5b6cff",
+      "estimatedHours": 12,
+      "skills": [
+        "programming",
+        "frontend",
+        "security"
+      ],
+      "lessons": [
+        {
+          "slug": "js-event-loop-microtasks",
+          "title": "JavaScript Event Loop, Macrotasks & Microtasks",
+          "summary": "Why Promise callbacks preempt setTimeout and how frame rendering fits in.",
+          "content": "# JavaScript Event Loop\n\nAfter every synchronous call stack unwinds, the runtime drains the **entire microtask queue** (`Promise.then`, `queueMicrotask`) before rendering or picking the next macrotask (`setTimeout`, I/O).",
+          "kind": "reading",
+          "minutes": 20,
+          "position": 1
+        },
+        {
+          "slug": "react-fiber-reconciliation",
+          "title": "React Fiber Reconciliation & Keys",
+          "summary": "How React diffs Fiber trees, batches state updates, and avoids wasted commits.",
+          "content": "# React Reconciliation\n\nReact compares element types and `key` props across renders to decide whether to reuse a Fiber node or unmount/remount its subtree.",
+          "kind": "reading",
+          "minutes": 25,
+          "position": 2
+        },
+        {
+          "slug": "rest-graphql-websockets",
+          "title": "REST, GraphQL & Full-Duplex WebSockets",
+          "summary": "Choosing the right protocol for caching, schema coupling, and low-latency streams.",
+          "content": "# Transport Protocols\n\nREST leverages HTTP caching natively; GraphQL solves over-fetching for complex graphs; WebSockets upgrade an HTTP/1.1 connection to bidirectional frames.",
+          "kind": "reading",
+          "minutes": 20,
+          "position": 3
+        },
+        {
+          "slug": "http-cookies-auth",
+          "title": "HttpOnly Sessions, CSRF & Token Security",
+          "summary": "Why opaque server-side sessions in HttpOnly cookies resist XSS exfiltration.",
+          "content": "# HTTP Authentication\n\nStoring bearer tokens in `localStorage` exposes them to any XSS payload. `HttpOnly; SameSite=Lax; Secure` cookies keep session secrets unreachable from JS.",
+          "kind": "lab",
+          "minutes": 25,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "slug": "systems-foundations",
+      "title": "Systems Foundations",
+      "subtitle": "Processes, memory and the machine underneath",
+      "description": "How an operating system actually runs your code: scheduling, virtual memory, syscalls and the cost of abstraction.",
+      "track": "systems",
+      "difficulty": "intermediate",
+      "accentColor": "#7c5cff",
+      "estimatedHours": 14,
+      "skills": [
+        "programming",
+        "systems"
+      ],
+      "lessons": [
+        {
+          "slug": "processes-and-scheduling",
+          "title": "Processes and scheduling",
+          "summary": null,
+          "content": null,
+          "kind": "reading",
+          "minutes": 25,
+          "position": 0
+        },
+        {
+          "slug": "virtual-memory",
+          "title": "Virtual memory and paging",
+          "summary": null,
+          "content": null,
+          "kind": "reading",
+          "minutes": 30,
+          "position": 1
+        },
+        {
+          "slug": "syscalls",
+          "title": "System calls and the kernel boundary",
+          "summary": null,
+          "content": null,
+          "kind": "reading",
+          "minutes": 20,
+          "position": 2
+        },
+        {
+          "slug": "concurrency-hazards",
+          "title": "Deadlocks, races and how to avoid them",
+          "summary": null,
+          "content": null,
+          "kind": "lab",
+          "minutes": 45,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "slug": "systems-os-internals",
+      "title": "Operating Systems & Execution Architecture",
+      "subtitle": "Processes, virtual memory, page tables, and CPU instruction pipelines",
+      "description": "Understand what actually happens beneath your runtime: syscalls, context switches, virtual address translation, and deadlock avoidance.",
+      "track": "systems",
+      "difficulty": "intermediate",
+      "accentColor": "#7c5cff",
+      "estimatedHours": 14,
+      "skills": [
+        "programming",
+        "algorithms",
+        "systems"
+      ],
+      "lessons": [
+        {
+          "slug": "process-control-blocks",
+          "title": "Processes, Threads & Context Switching",
+          "summary": "How the kernel schedules runnable tasks and preserves register state across traps.",
+          "content": "# Processes, Threads & Context Switching\n\nAn operating system isolates programs through **virtual address spaces** and schedules CPU time via the **Process Control Block (PCB)**.\n\n## Key Kernel Structures\n- **PCB / task_struct**: PID, scheduling priority, register snapshot, open file descriptor table, and page table root (`CR3` on x86-64).\n- **User vs Kernel Mode**: Transitions happen on hardware interrupts, page faults, or `syscall` instructions.\n\n```c\n// Conceptual context switch flow\nswitch_to(prev_task, next_task) {\n  save_registers(prev_task->stack);\n  load_page_directory(next_task->mm->pgd);\n  restore_registers(next_task->stack);\n}\n```\n\n### Why threads are lighter\nThreads within the same process share the virtual memory map (`mm_struct`) and file descriptors, avoiding a TLB shootdown on intra-process switches.",
+          "kind": "reading",
+          "minutes": 25,
+          "position": 1
+        },
+        {
+          "slug": "virtual-memory-tlb",
+          "title": "Virtual Memory & Multi-Level Page Tables",
+          "summary": "Translating 48-bit virtual addresses with TLBs and copy-on-write fork semantics.",
+          "content": "# Virtual Memory & Multi-Level Page Tables\n\nModern 64-bit CPUs use 4-level (or 5-level) radix page tables walked in hardware by the MMU, cached by the **Translation Lookaside Buffer (TLB)**.\n\n- **Page Faults**: Minor (page already in RAM, map PTE) vs Major (load from swap/disk).\n- **Copy-on-Write (CoW)**: `fork()` marks shared pages read-only and duplicates physical frames only on write.",
+          "kind": "reading",
+          "minutes": 30,
+          "position": 2
+        },
+        {
+          "slug": "deadlocks-synchronization",
+          "title": "Deadlocks, Mutexes & Lock Ordering",
+          "summary": "Coffman conditions, lock hierarchies, and wait-free atomics.",
+          "content": "# Deadlocks & Synchronization\n\nA deadlock occurs iff all four Coffman conditions hold simultaneously: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.\n\nBreaking **Circular Wait** via a strict global lock acquisition order is the most practical prevention strategy in production systems.",
+          "kind": "lab",
+          "minutes": 35,
+          "position": 3
+        },
+        {
+          "slug": "cpu-instruction-cycle",
+          "title": "CPU Pipelines, Branch Prediction & Caches",
+          "summary": "Fetch-decode-execute, out-of-order execution, and L1/L2 cache line locality.",
+          "content": "# CPU Pipelines & Caches\n\nAccessing L1 cache takes ~1 ns, L2 ~4 ns, RAM ~80 ns. Writing cache-friendly contiguous arrays beats pointer-chasing linked lists by an order of magnitude.",
+          "kind": "reading",
+          "minutes": 25,
+          "position": 4
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "slug": "backend-db-indexing-consistency",
+      "title": "Database Indexing & Distributed Consistency",
+      "description": "Test B-Tree index selectivity, MVCC snapshots, and quorum replication math.",
+      "kind": "quiz",
+      "difficulty": "intermediate",
+      "topic": "databases",
+      "timeLimitSec": 480,
+      "passingScore": 70,
+      "maxAttempts": 0,
+      "skills": [
+        "backend",
+        "database"
+      ],
+      "questions": [
+        {
+          "kind": "single_choice",
+          "prompt": "Given a composite B-Tree index on (tenant_id, created_at), which query uses the index most effectively?",
+          "starterCode": null,
+          "language": null,
+          "options": [
+            {
+              "id": "a",
+              "label": "WHERE created_at > NOW() - INTERVAL '1 day'"
+            },
+            {
+              "id": "b",
+              "label": "WHERE tenant_id = $1 ORDER BY created_at DESC LIMIT 20"
+            },
+            {
+              "id": "c",
+              "label": "WHERE LOWER(tenant_id) = $1"
+            },
+            {
+              "id": "d",
+              "label": "ORDER BY created_at DESC"
+            }
+          ],
+          "answer": {
+            "correctOptionId": "b"
+          },
+          "explanation": "Filtering on the leading column tenant_id lets the B-Tree jump directly to that tenant slice already sorted by created_at.",
+          "points": 30,
+          "position": 1
+        },
+        {
+          "kind": "single_choice",
+          "prompt": "In a dynamo-style cluster with N = 5 replicas and W = 3, what minimum read quorum R guarantees strong overlap?",
+          "starterCode": null,
+          "language": null,
+          "options": [
+            {
+              "id": "a",
+              "label": "R = 1"
+            },
+            {
+              "id": "b",
+              "label": "R = 2"
+            },
+            {
+              "id": "c",
+              "label": "R = 3"
+            },
+            {
+              "id": "d",
+              "label": "R = 5"
+            }
+          ],
+          "answer": {
+            "correctOptionId": "c"
+          },
+          "explanation": "Strict quorum intersection requires R + W > N. With N=5 and W=3, R > 2 means R = 3.",
+          "points": 35,
+          "position": 2
+        },
+        {
+          "kind": "short_answer",
+          "prompt": "Why does MVCC allow readers to execute without acquiring locks that block writers?",
+          "starterCode": null,
+          "language": null,
+          "options": [],
+          "answer": {
+            "keywords": [
+              "snapshot",
+              "version",
+              "tuple",
+              "visibility"
+            ],
+            "minWords": 4
+          },
+          "explanation": "MVCC keeps multiple row versions tagged with transaction IDs so each reader reads a consistent point-in-time snapshot.",
+          "points": 35,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "slug": "dsa-rate-limiter-coding",
+      "title": "Coding Lab: Sliding Window Rate Limiter",
+      "description": "Implement and reason about a token-bucket / sliding-window algorithm and debug edge cases.",
+      "kind": "programming",
+      "difficulty": "advanced",
+      "topic": "dsa",
+      "timeLimitSec": 900,
+      "passingScore": 70,
+      "maxAttempts": 0,
+      "skills": [
+        "algorithms",
+        "backend"
+      ],
+      "questions": [
+        {
+          "kind": "single_choice",
+          "prompt": "What is the amortized time complexity per request of a ring-buffer sliding-window limiter with capacity K?",
+          "starterCode": null,
+          "language": null,
+          "options": [
+            {
+              "id": "a",
+              "label": "O(1)"
+            },
+            {
+              "id": "b",
+              "label": "O(log N)"
+            },
+            {
+              "id": "c",
+              "label": "O(K)"
+            },
+            {
+              "id": "d",
+              "label": "O(N log N)"
+            }
+          ],
+          "answer": {
+            "correctOptionId": "a"
+          },
+          "explanation": "Each timestamp is pushed and popped at most once in a circular buffer or deque, giving O(1) amortized time.",
+          "points": 30,
+          "position": 1
+        },
+        {
+          "kind": "code",
+          "prompt": "Implement `allowRequest(timestamps: number[], nowMs: number, windowMs: number, limit: number): boolean` that prunes expired timestamps in-place and returns true iff the request is permitted.",
+          "starterCode": "export function allowRequest(\n  timestamps: number[],\n  nowMs: number,\n  windowMs: number,\n  limit: number,\n): boolean {\n  // TODO: prune timestamps <= nowMs - windowMs and check limit\n  return false;\n}",
+          "language": "typescript",
+          "options": [],
+          "answer": {
+            "tests": [
+              {
+                "input": "([0, 100], 500, 1000, 3)",
+                "expected": "true"
+              },
+              {
+                "input": "([0, 100, 200], 500, 1000, 3)",
+                "expected": "false"
+              }
+            ]
+          },
+          "explanation": "Prune timestamps strictly older than or equal to nowMs - windowMs, then allow if timestamps.length < limit (and push nowMs).",
+          "points": 70,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "slug": "os-virtual-memory-concurrency",
+      "title": "OS Internals: Virtual Memory & Deadlocks",
+      "description": "Verify your mastery of page tables, context switches, and Coffman deadlock conditions.",
+      "kind": "quiz",
+      "difficulty": "intermediate",
+      "topic": "operating-systems",
+      "timeLimitSec": 600,
+      "passingScore": 70,
+      "maxAttempts": 0,
+      "skills": [
+        "programming",
+        "systems"
+      ],
+      "questions": [
+        {
+          "kind": "single_choice",
+          "prompt": "Which hardware cache accelerates virtual-to-physical page frame translation?",
+          "starterCode": null,
+          "language": null,
+          "options": [
+            {
+              "id": "a",
+              "label": "Translation Lookaside Buffer (TLB)"
+            },
+            {
+              "id": "b",
+              "label": "Write-Ahead Log (WAL)"
+            },
+            {
+              "id": "c",
+              "label": "Branch Target Buffer (BTB)"
+            },
+            {
+              "id": "d",
+              "label": "DMA Controller"
+            }
+          ],
+          "answer": {
+            "correctOptionId": "a"
+          },
+          "explanation": "The TLB is an associative hardware cache inside the MMU storing recent virtual-to-physical page mappings.",
+          "points": 25,
+          "position": 1
+        },
+        {
+          "kind": "multi_choice",
+          "prompt": "Select ALL four Coffman conditions required for a deadlock to occur.",
+          "starterCode": null,
+          "language": null,
+          "options": [
+            {
+              "id": "a",
+              "label": "Mutual Exclusion"
+            },
+            {
+              "id": "b",
+              "label": "Hold and Wait"
+            },
+            {
+              "id": "c",
+              "label": "No Preemption"
+            },
+            {
+              "id": "d",
+              "label": "Circular Wait"
+            },
+            {
+              "id": "e",
+              "label": "Priority Inversion"
+            }
+          ],
+          "answer": {
+            "correctOptionIds": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          "explanation": "Priority inversion degrades latency, whereas Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait form the four Coffman conditions.",
+          "points": 30,
+          "position": 2
+        },
+        {
+          "kind": "single_choice",
+          "prompt": "During fork(), how does Linux avoid copying all parent memory pages immediately?",
+          "starterCode": null,
+          "language": null,
+          "options": [
+            {
+              "id": "a",
+              "label": "Disabling virtual memory for the child"
+            },
+            {
+              "id": "b",
+              "label": "Copy-on-Write (CoW) with read-only page table entries"
+            },
+            {
+              "id": "c",
+              "label": "Flushing every page to swap space"
+            },
+            {
+              "id": "d",
+              "label": "Running parent and child on the same stack pointer"
+            }
+          ],
+          "answer": {
+            "correctOptionId": "b"
+          },
+          "explanation": "Both processes share physical frames marked read-only; a write triggers a page fault that copies only the modified page.",
+          "points": 20,
+          "position": 3
+        },
+        {
+          "kind": "short_answer",
+          "prompt": "Briefly explain the practical strategy for breaking Circular Wait across multiple mutexes.",
+          "starterCode": null,
+          "language": null,
+          "options": [],
+          "answer": {
+            "keywords": [
+              "order",
+              "ordering",
+              "hierarchy",
+              "rank"
+            ],
+            "minWords": 4
+          },
+          "explanation": "Impose a strict global lock acquisition order (e.g., always lock lower resource ID before higher) so cycles cannot form.",
+          "points": 25,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "slug": "security-web-tls-debug",
+      "title": "Debugging & Security: Auth & Injection Audit",
+      "description": "Spot unsafe SQL concatenation, weak cookie flags, and TLS misconfigurations.",
+      "kind": "debugging",
+      "difficulty": "beginner",
+      "topic": "cybersecurity",
+      "timeLimitSec": 420,
+      "passingScore": 70,
+      "maxAttempts": 0,
+      "skills": [
+        "frontend",
+        "security"
+      ],
+      "questions": [
+        {
+          "kind": "single_choice",
+          "prompt": "Which cookie attribute prevents client-side JavaScript from reading the session token via document.cookie?",
+          "starterCode": null,
+          "language": null,
+          "options": [
+            {
+              "id": "a",
+              "label": "HttpOnly"
+            },
+            {
+              "id": "b",
+              "label": "Max-Age"
+            },
+            {
+              "id": "c",
+              "label": "Path=/"
+            },
+            {
+              "id": "d",
+              "label": "Domain"
+            }
+          ],
+          "answer": {
+            "correctOptionId": "a"
+          },
+          "explanation": "HttpOnly blocks script access to the cookie, mitigating session theft during XSS.",
+          "points": 35,
+          "position": 1
+        },
+        {
+          "kind": "multi_choice",
+          "prompt": "Which mechanisms protect against SQL injection?",
+          "starterCode": null,
+          "language": null,
+          "options": [
+            {
+              "id": "a",
+              "label": "Parameterized prepared statements"
+            },
+            {
+              "id": "b",
+              "label": "ORM bound parameters (e.g., Prisma)"
+            },
+            {
+              "id": "c",
+              "label": "Base64-encoding the input before string concatenation"
+            },
+            {
+              "id": "d",
+              "label": "Strict allow-lists for dynamic sort columns"
+            }
+          ],
+          "answer": {
+            "correctOptionIds": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          "explanation": "Prepared statements and allow-lists prevent syntax injection; Base64 encoding alone is insufficient if decoded or misquoted.",
+          "points": 35,
+          "position": 2
+        },
+        {
+          "kind": "short_answer",
+          "prompt": "What security property does ephemeral Diffie-Hellman (ECDHE) provide in TLS 1.3?",
+          "starterCode": null,
+          "language": null,
+          "options": [],
+          "answer": {
+            "keywords": [
+              "forward",
+              "secrecy",
+              "ephemeral",
+              "session"
+            ],
+            "minWords": 2
+          },
+          "explanation": "Forward secrecy ensures past captured traffic cannot be decrypted even if the server private key is later compromised.",
+          "points": 30,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "slug": "systems-baseline",
+      "title": "Systems baseline",
+      "description": "A short diagnostic covering processes, memory and concurrency.",
+      "kind": "quiz",
+      "difficulty": "intermediate",
+      "topic": "systems",
+      "timeLimitSec": 600,
+      "passingScore": 60,
+      "maxAttempts": 0,
+      "skills": [
+        "systems"
+      ],
+      "questions": [
+        {
+          "kind": "single_choice",
+          "prompt": "What does a context switch save and restore?",
+          "starterCode": null,
+          "language": null,
+          "options": [
+            {
+              "id": "a",
+              "label": "The process control block, including registers and program counter"
+            },
+            {
+              "id": "b",
+              "label": "Only the contents of main memory"
+            },
+            {
+              "id": "c",
+              "label": "The source code of the running program"
+            },
+            {
+              "id": "d",
+              "label": "Nothing; threads share all state"
+            }
+          ],
+          "answer": {
+            "correctOptionId": "a"
+          },
+          "explanation": "A context switch persists the execution context - registers, program counter, stack pointer and memory mappings - so the process can resume exactly where it stopped.",
+          "points": 10,
+          "position": 0
+        },
+        {
+          "kind": "multi_choice",
+          "prompt": "Which conditions must hold simultaneously for a deadlock? Select all that apply.",
+          "starterCode": null,
+          "language": null,
+          "options": [
+            {
+              "id": "a",
+              "label": "Mutual exclusion"
+            },
+            {
+              "id": "b",
+              "label": "Hold and wait"
+            },
+            {
+              "id": "c",
+              "label": "Preemption of held resources"
+            },
+            {
+              "id": "d",
+              "label": "Circular wait"
+            }
+          ],
+          "answer": {
+            "correctOptionIds": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          "explanation": "Coffman identified four necessary conditions: mutual exclusion, hold and wait, NO preemption, and circular wait. Allowing preemption breaks a deadlock rather than causing one.",
+          "points": 15,
+          "position": 1
+        },
+        {
+          "kind": "short_answer",
+          "prompt": "In one sentence, why does virtual memory let a process address more memory than is physically installed?",
+          "starterCode": null,
+          "language": null,
+          "options": [],
+          "answer": {
+            "keywords": [
+              "page",
+              "disk",
+              "swap",
+              "mapping",
+              "translat"
+            ],
+            "minWords": 8
+          },
+          "explanation": "Pages are mapped on demand; cold pages live on disk and are faulted in when touched, so the address space is decoupled from physical RAM.",
+          "points": 15,
+          "position": 2
+        }
+      ]
+    }
+  ]
+}
